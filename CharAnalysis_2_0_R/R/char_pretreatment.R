@@ -122,7 +122,9 @@ char_pretreatment <- function(char_data, site, pretreatment,
     # A run ends at positions where the jump to the next missing index > 1,
     # plus always at the very last missing index.
     diff_end <- diff(missing_idx)
-    end_in   <- c(missing_idx[diff_end > 1L], missing_idx[n_missing])
+    # which() is required: indexing missing_idx (length n) with a length n-1
+    # logical would recycle it and duplicate the final gap end.
+    end_in   <- c(missing_idx[which(diff_end > 1L)], missing_idx[n_missing])
 
     gap_in <- cbind(start_in, end_in)
     n_gaps <- nrow(gap_in)

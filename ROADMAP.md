@@ -1,92 +1,105 @@
-# *CharAnalysis* Development Roadmap
-*Last updated: May 2026*
-
----
-
-This document describes planned future development of *CharAnalysis*. Items are
-listed in approximate priority order. It is not yet determined whether additional
-development beyond the R translation will occur in MATLAB, R, or both.
-
----
-
-## 1. R Translation ✓ *Complete — v2.0 (April 2026)*
-
-*CharAnalysis* v2.0 is a direct R translation of the MATLAB v2.0 implementation,
-released to CRAN in April 2026. The package is in the
-[experimental](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-lifecycle stage; the API may evolve as user feedback is incorporated.
-
-The R package (`CharAnalysis_2_0_R/`) reproduces the full five-step analytical
-pipeline and all eight output figures. Key design choices:
-
-- **Quantitative equivalence**: validated against MATLAB v2.0 on four benchmark
-  datasets (Code Lake, Chickaree Lake, Silver Lake, Raven Lake). Known numerical
-  differences are documented in `NEWS.md` and `inst/z_Validation_report_R_vs_MATLAB_V_2.0.md`.
-- **GMM implementation**: the Gaussian mixture model threshold uses a direct port
-  of the MATLAB `GaussianMixture.m` EM algorithm rather than an existing R package,
-  preserving numerical comparability with the reference implementation.
-- **Figures**: eight publication-quality ggplot2 figures mirroring the MATLAB output.
-- **API**: snake_case function names (`char_plot_peaks()`, `char_write_results()`,
-  etc.) following R community conventions; the top-level entry point `CharAnalysis()`
-  retains its original name for continuity.
-
-Install from CRAN:
-```r
-install.packages("CharAnalysis")
-```
-
-For the latest in-development version, install from the `dev` branch on
-GitHub:
-```r
-devtools::install_github("phiguera/CharAnalysis",
-                         subdir = "CharAnalysis_2_0_R",
-                         ref    = "dev")
-```
-
-Possible future comparisons with related R packages that were developed based on
-*CharAnalysis* Version 1.1:
-
-- `tapas`: https://github.com/wfinsinger/tapas
-- `CharcoalFireReconstructionR`: https://github.com/rglueckler/CharcoalFireReconstructionR
-
----
-
-## 2. Chronological Uncertainty
-
-Incorporate methods for propagating chronological uncertainty into the
-characterization of fire events. Development will take into account existing
-approaches formalized in the following R packages, both of which were developed
-based on *CharAnalysis* Version 1.1, and will include communication with those
-developers:
-
-- `tapas`: https://github.com/wfinsinger/tapas
-- `CharcoalFireReconstructionR`: https://github.com/rglueckler/CharcoalFireReconstructionR
-
----
-
-## 3. Regional Synthesis
-
-Add support for synthesizing peak identification across multiple sediment-charcoal
-records at regional scales. This will use and generalize methods already developed
-and applied in the following publications:
-
-Higuera, P.E., B.N. Shuman, and K.D. Wolf. 2021. Rocky Mountain subalpine forests
-now burning more than any time in recent millennia. *Proceedings of the National
-Academy of Sciences* 118:e2103135118.
-https://www.pnas.org/doi/abs/10.1073/pnas.2103135118
-
-Clark-Wolf, K.D., P.E. Higuera, B.N. Shuman, and K.K. McLauchlan. 2023. Wildfire
-activity in northern Rocky Mountain subalpine forests still within millennial-scale
-range of variability. *Environmental Research Letters* 18:094029.
-https://doi.org/10.1088/1748-9326/acee16
-
----
-
-*This roadmap reflects current intentions and is subject to change. Feedback and
-collaboration are welcome — please use the Issues tab at
-https://github.com/phiguera/CharAnalysis/issues to share ideas or express interest
-in contributing.*
-
-*Development of Version 2.0 and planning for future updates is being carried out with
-the assistance of Claude, an AI assistant by Anthropic. All work has been reviewed
-and validated by the author.*
+cmTop,cmBot,ageTop (yr BP),AgeBot (yr BP),CharVol (cm3),CharCount  (#)
+1,2,-64,-57,1.25,0
+2,3,-57,-50,-999,-999
+3,4,-50,-44,1.25,3
+4,5,-44,-37,-999,-999
+5,6,-37,-30,1.25,0
+6,7,-30,-23,-999,-999
+7,8,-23,-16,-999,-999
+8,9,-16,-9,1.25,0
+9,10,-9,-2,1.25,0
+10,11,-2,5,-999,-999
+11,12,5,12,1.25,1
+12,13,12,19,-999,-999
+13,14,19,26,-999,-999
+14,15,26,33,1.25,3
+15,16,33,39,-999,-999
+16,17,39,46,1.25,1
+17,18,46,53,-999,-999
+18,19,53,60,-999,-999
+19,20,60,67,-999,-999
+20,21,67,74,-999,-999
+21,22,74,82,1.25,5
+22,23,82,89,-999,-999
+23,24,89,97,1.25,5
+24,25,97,104,-999,-999
+25,26,104,111,1.25,6
+26,27,111,117,-999,-999
+27,28,117,124,1.25,0
+28,29,124,130,-999,-999
+29,30,130,137,1.25,2
+30,31,137,143,-999,-999
+31,32,143,150,1.25,2
+32,33,150,156,-999,-999
+33,34,156,163,-999,-999
+34,35,163,169,-999,-999
+35,36,169,175,1.25,8
+36,37,175,181,-999,-999
+37,38,181,187,1.25,4
+38,39,187,192,-999,-999
+39,40,192,198,1.25,0
+40,41,198,203,-999,-999
+41,42,203,209,1.25,57
+42,43,209,214,-999,-999
+43,44,214,219,1.25,0
+44,45,219,224,-999,-999
+45,46,224,229,2.25,1
+46,47,229,234,-999,-999
+47,48,234,239,2.25,2
+48,49,239,244,-999,-999
+49,50,244,249,1.25,11
+50,51,249,258,-999,-999
+51,52,258,266,2.25,9
+52,53,266,275,-999,-999
+53,54,275,284,1.25,10
+54,55,284,293,-999,-999
+55,56,293,325,1.25,10
+56,57,325,357,-999,-999
+57,58,357,390,2.25,2
+58,59,390,422,-999,-999
+59,60,422,454,1.25,1
+60,61,454,488,-999,-999
+61,62,488,523,1.25,1
+62,63,523,557,-999,-999
+63,64,557,591,1.25,10
+64,65,591,626,-999,-999
+65,66,626,661,-999,-999
+66,67,661,697,2.25,20
+67,68,697,733,-999,-999
+68,69,733,769,1.25,1
+69,70,769,805,1.25,0
+70,71,805,842,1.25,0
+71,72,842,879,1.25,1
+72,73,879,919,1.25,5
+73,74,919,953,1.25,3
+74,75,953,990,1.25,1
+75,76,990,1027,1.25,33
+76,77,1027,1064,1.25,6
+77,78,1064,1102,1.25,1
+78,79,1102,1139,-999,-999
+79,80,1139,1176,1.25,3
+80,81,1176,1192,-999,-999
+81,82,1192,1208,-999,-999
+82,83,1208,1224,1.25,9
+83,84,1224,1240,-999,-999
+84,85,1240,1255,-999,-999
+85,86,1255,1267,1.25,7
+86,87,1267,1279,-999,-999
+87,88,1279,1291,1.25,13
+88,89,1291,1303,-999,-999
+89,90,1303,1315,1.25,0
+90,91,1315,1327,-999,-999
+91,92,1327,1340,-999,-999
+92,93,1340,1352,1.25,8
+93,94,1352,1364,-999,-999
+94,95,1364,1376,1.25,5
+95,96,1376,1389,-999,-999
+96,97,1389,1401,1.25,17
+97,98,1401,1413,-999,-999
+98,99,1413,1425,1.25,12
+99,100,1425,1437,-999,-999
+100,101,1437,1450,1.25,10
+101,102,1450,1462,-999,-999
+102,103,1462,1475,1.25,9
+103,104,1475,1487,-999,-999
+104,105,1487,1500,1.25,3
